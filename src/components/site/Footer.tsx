@@ -1,0 +1,50 @@
+import { Link } from "@tanstack/react-router";
+import { Instagram, Facebook, Twitter } from "lucide-react";
+
+export function Footer() {
+  return (
+    <footer id="contacto" className="mt-24 border-t border-border bg-secondary/40">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-4 lg:px-8">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="inline-block h-2 w-2 rounded-full bg-gold-gradient" />
+            <span className="font-display text-2xl font-semibold">Lumen<span className="text-gold">.</span></span>
+          </div>
+          <p className="mt-3 max-w-xs text-sm text-muted-foreground">
+            Selección curada de productos premium para quienes valoran el detalle.
+          </p>
+        </div>
+        <div>
+          <h4 className="text-xs font-semibold uppercase tracking-widest text-foreground/70">Tienda</h4>
+          <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+            <li><Link to="/tienda" className="hover:text-foreground">Todos los productos</Link></li>
+            <li><Link to="/tienda" search={{ cat: "zapatos" }} className="hover:text-foreground">Zapatos</Link></li>
+            <li><Link to="/tienda" search={{ cat: "ropa" }} className="hover:text-foreground">Ropa</Link></li>
+            <li><Link to="/tienda" search={{ cat: "audifonos" }} className="hover:text-foreground">Audífonos</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h4 className="text-xs font-semibold uppercase tracking-widest text-foreground/70">Compañía</h4>
+          <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+            <li>Sobre nosotros</li>
+            <li>Envíos y devoluciones</li>
+            <li>Preguntas frecuentes</li>
+            <li>Términos y condiciones</li>
+          </ul>
+        </div>
+        <div>
+          <h4 className="text-xs font-semibold uppercase tracking-widest text-foreground/70">Síguenos</h4>
+          <div className="mt-4 flex gap-3">
+            <a href="#" aria-label="Instagram" className="rounded-full border border-border p-2 transition-colors hover:bg-accent/30"><Instagram className="h-4 w-4" /></a>
+            <a href="#" aria-label="Facebook" className="rounded-full border border-border p-2 transition-colors hover:bg-accent/30"><Facebook className="h-4 w-4" /></a>
+            <a href="#" aria-label="Twitter" className="rounded-full border border-border p-2 transition-colors hover:bg-accent/30"><Twitter className="h-4 w-4" /></a>
+          </div>
+          <p className="mt-6 text-xs text-muted-foreground">contacto@lumen.shop<br />+57 300 000 0000</p>
+        </div>
+      </div>
+      <div className="border-t border-border py-6 text-center text-xs text-muted-foreground">
+        © {new Date().getFullYear()} Lumen. Todos los derechos reservados.
+      </div>
+    </footer>
+  );
+}
