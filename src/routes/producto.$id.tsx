@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ShoppingBag, Check } from "lucide-react";
+import { ArrowLeft, ShoppingBag, Check, MessageCircle, CreditCard } from "lucide-react";
 import { useState } from "react";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
@@ -8,6 +8,7 @@ import { products, formatPrice } from "@/lib/products";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart";
 import { toast } from "sonner";
+import { checkoutLink, waLink, PAYMENT_LINK } from "@/lib/contact";
 
 export const Route = createFileRoute("/producto/$id")({
   loader: ({ params }) => {
