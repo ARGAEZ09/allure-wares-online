@@ -75,13 +75,25 @@ function CartPage() {
                 <div className="flex justify-between"><dt className="text-muted-foreground">Envío</dt><dd>{shipping === 0 ? "Gratis" : formatPrice(shipping)}</dd></div>
                 <div className="flex justify-between border-t border-border pt-3 text-base font-semibold"><dt>Total</dt><dd className="font-display text-xl">{formatPrice(total + shipping)}</dd></div>
               </dl>
-              <Button
-                size="lg"
-                onClick={() => { toast.success("¡Pedido recibido!", { description: "Te contactaremos para coordinar el pago y envío." }); clear(); }}
-                className="mt-6 w-full bg-gold-gradient text-primary-foreground shadow-gold hover:opacity-90"
-              >
-                Finalizar compra
-              </Button>
+              {(() => {
+                const lines = detailed.map((it) => `• ${it.qty} × ${it.product.name} (${formatPrice(it.product.price * it.qty)})`).join("\n");
+                const orderMsg = `¡Hola! Quiero hacer este pedido:\n${lines}\n\nTotal: ${formatPrice(total + shipping)}`;
+                return (
+                  <div className="mt-6 flex flex-col gap-2">
+                    <Button asChild size="lg" className="w-full bg-gold-gradient text-primary-foreground shadow-gold hover:opacity-90">
+                      <a href={checkoutLink(orderMsg)} target="_blank" rel="noopener noreferrer" onClick={() => { if (PAYMENT_LINK) clear(); }}>
+                        <CreditCard className="mr-2 h-4 w-4" />
+                        {PAYMENT_LINK ? "Pagar ahora" : "Finalizar compra"}
+                      </a>
+                    </Button>
+                    <Button asChild size="lg" variant="outline" className="w-full">
+                      <a href={waLink(orderMsg)} target="_blank" rel="noopener noreferrer">
+                        <MessageCircle className="mr-2 h-4 w-4" /> Coordinar por WhatsApp
+                      </a>
+                    </Button>
+                  </div>
+                );
+              })()}
               <p className="mt-3 text-center text-xs text-muted-foreground">Pago seguro · Devolución gratuita 30 días</p>
             </aside>
           </div>
