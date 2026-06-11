@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Minus, Plus, Trash2, ShoppingBag } from "lucide-react";
+import { Minus, Plus, Trash2, ShoppingBag, MessageCircle, CreditCard } from "lucide-react";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
 import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
+import { checkoutLink, waLink, PAYMENT_LINK } from "@/lib/contact";
 
 export const Route = createFileRoute("/carrito")({
   head: () => ({
