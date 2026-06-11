@@ -12,7 +12,7 @@ export const INSTAGRAM_USER = "";
 
 // Enlace de pago externo (Wompi, Mercado Pago, Bold, PayPal, etc.).
 // Déjalo vacío hasta tenerlo: mientras tanto el botón "Pagar" redirige a WhatsApp.
-export const PAYMENT_LINK = "";
+export const PAYMENT_LINK: string = "";
 
 // ----- Helpers -----
 export const waLink = (message?: string) => {
