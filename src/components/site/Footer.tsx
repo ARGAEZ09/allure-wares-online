@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Facebook, Twitter } from "lucide-react";
+import { Instagram, Facebook, Twitter, MessageCircle } from "lucide-react";
+import { waLink, igLink, WHATSAPP_NUMBER } from "@/lib/contact";
 
 export function Footer() {
   return (
@@ -35,11 +36,12 @@ export function Footer() {
         <div>
           <h4 className="text-xs font-semibold uppercase tracking-widest text-foreground/70">Síguenos</h4>
           <div className="mt-4 flex gap-3">
-            <a href="#" aria-label="Instagram" className="rounded-full border border-border p-2 transition-colors hover:bg-accent/30"><Instagram className="h-4 w-4" /></a>
+            <a href={igLink()} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="rounded-full border border-border p-2 transition-colors hover:bg-accent/30"><Instagram className="h-4 w-4" /></a>
+            <a href={waLink()} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="rounded-full border border-border p-2 transition-colors hover:bg-accent/30"><MessageCircle className="h-4 w-4" /></a>
             <a href="#" aria-label="Facebook" className="rounded-full border border-border p-2 transition-colors hover:bg-accent/30"><Facebook className="h-4 w-4" /></a>
             <a href="#" aria-label="Twitter" className="rounded-full border border-border p-2 transition-colors hover:bg-accent/30"><Twitter className="h-4 w-4" /></a>
           </div>
-          <p className="mt-6 text-xs text-muted-foreground">contacto@lumen.shop<br />+57 300 000 0000</p>
+          <p className="mt-6 text-xs text-muted-foreground">contacto@lumen.shop<br />+{WHATSAPP_NUMBER.slice(0,2)} {WHATSAPP_NUMBER.slice(2,5)} {WHATSAPP_NUMBER.slice(5,8)} {WHATSAPP_NUMBER.slice(8)}</p>
         </div>
       </div>
       <div className="border-t border-border py-6 text-center text-xs text-muted-foreground">

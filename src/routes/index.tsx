@@ -6,13 +6,11 @@ import { Footer } from "@/components/site/Footer";
 import { ProductCard } from "@/components/site/ProductCard";
 import { categories, products } from "@/lib/products";
 import { Button } from "@/components/ui/button";
+import { waLink, igLink, igHandle } from "@/lib/contact";
 
-// 👉 Reemplaza estos datos con los reales del negocio
-const WHATSAPP_NUMBER = "573001112233"; // formato internacional sin "+"
-const INSTAGRAM_USER = "lumen.store";
-const WA_MSG = encodeURIComponent("¡Hola! Vi su página y quisiera más información sobre sus productos 🙌");
-const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${WA_MSG}`;
-const igLink = `https://instagram.com/${INSTAGRAM_USER}`;
+const WA_HERO_MSG = "¡Hola! Vi su página y quisiera más información sobre sus productos 🙌";
+const WA_CATALOG_MSG = "¡Hola! Me gustaría ver el catálogo completo de productos.";
+const WA_CONTACT_MSG = "¡Hola! Quiero más información, por favor.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -51,12 +49,12 @@ function Index() {
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button asChild size="lg" className="bg-[#25D366] text-white shadow-elegant hover:bg-[#1ebe57]">
-                <a href={waLink} target="_blank" rel="noopener noreferrer">
+                <a href={waLink(WA_HERO_MSG)} target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="mr-2 h-5 w-5" /> Comprar ahora por WhatsApp
                 </a>
               </Button>
               <Button asChild size="lg" variant="outline" className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white">
-                <a href={igLink} target="_blank" rel="noopener noreferrer">
+                <a href={igLink()} target="_blank" rel="noopener noreferrer">
                   <Instagram className="mr-2 h-5 w-5" /> Ver Instagram
                 </a>
               </Button>
@@ -93,7 +91,7 @@ function Index() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg" className="bg-[#25D366] text-white hover:bg-[#1ebe57]">
-                <a href={waLink} target="_blank" rel="noopener noreferrer">
+                <a href={waLink(WA_HERO_MSG)} target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="mr-2 h-5 w-5" /> Hablar con nosotros
                 </a>
               </Button>
@@ -152,7 +150,7 @@ function Index() {
           </div>
           <div className="mt-10 text-center">
             <Button asChild size="lg" className="bg-[#25D366] text-white hover:bg-[#1ebe57]">
-              <a href={waLink} target="_blank" rel="noopener noreferrer">
+              <a href={waLink(WA_CATALOG_MSG)} target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="mr-2 h-5 w-5" /> Consultar disponibilidad y precios
               </a>
             </Button>
@@ -226,13 +224,13 @@ function Index() {
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button asChild size="lg" className="bg-[#25D366] text-white hover:bg-[#1ebe57]">
-                <a href={waLink} target="_blank" rel="noopener noreferrer">
+                <a href={waLink(WA_CONTACT_MSG)} target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="mr-2 h-5 w-5" /> Escribir por WhatsApp
                 </a>
               </Button>
               <Button asChild size="lg" variant="outline" className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white">
-                <a href={igLink} target="_blank" rel="noopener noreferrer">
-                  <Instagram className="mr-2 h-5 w-5" /> @{INSTAGRAM_USER}
+                <a href={igLink()} target="_blank" rel="noopener noreferrer">
+                  <Instagram className="mr-2 h-5 w-5" /> {igHandle()}
                 </a>
               </Button>
             </div>
@@ -244,7 +242,7 @@ function Index() {
 
       {/* FAB WHATSAPP */}
       <a
-        href={waLink}
+        href={waLink(WA_HERO_MSG)}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Escribir por WhatsApp"

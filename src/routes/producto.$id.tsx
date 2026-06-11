@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ShoppingBag, Check } from "lucide-react";
+import { ArrowLeft, ShoppingBag, Check, MessageCircle, CreditCard } from "lucide-react";
 import { useState } from "react";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
@@ -8,6 +8,7 @@ import { products, formatPrice } from "@/lib/products";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart";
 import { toast } from "sonner";
+import { checkoutLink, waLink, PAYMENT_LINK } from "@/lib/contact";
 
 export const Route = createFileRoute("/producto/$id")({
   loader: ({ params }) => {
@@ -83,6 +84,25 @@ function ProductPage() {
                 <ShoppingBag className="mr-2 h-4 w-4" /> Añadir al carrito
               </Button>
             </div>
+
+            {(() => {
+              const orderMsg = `¡Hola! Quiero comprar:\n• ${qty} × ${product.name} (${formatPrice(product.price * qty)})\nReferencia: ${product.id}`;
+              return (
+                <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+                  <Button asChild size="lg" className="flex-1 bg-gold-gradient text-primary-foreground shadow-gold hover:opacity-90">
+                    <a href={checkoutLink(orderMsg)} target="_blank" rel="noopener noreferrer">
+                      <CreditCard className="mr-2 h-4 w-4" />
+                      {PAYMENT_LINK ? "Comprar ahora" : "Comprar (coordinar pago)"}
+                    </a>
+                  </Button>
+                  <Button asChild size="lg" variant="outline" className="flex-1">
+                    <a href={waLink(orderMsg)} target="_blank" rel="noopener noreferrer">
+                      <MessageCircle className="mr-2 h-4 w-4" /> Pedir por WhatsApp
+                    </a>
+                  </Button>
+                </div>
+              );
+            })()}
 
             <ul className="mt-10 space-y-3 border-t border-border pt-6 text-sm text-muted-foreground">
               <li className="flex items-center gap-2"><Check className="h-4 w-4 text-gold" /> Envío en 48h en todo el país</li>
