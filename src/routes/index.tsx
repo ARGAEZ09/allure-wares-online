@@ -150,7 +150,7 @@ function Index() {
           </div>
           <div className="mt-10 text-center">
             <Button asChild size="lg" className="bg-[#25D366] text-white hover:bg-[#1ebe57]">
-              <a href={waLink(WA_HERO_MSG)} target="_blank" rel="noopener noreferrer">
+              <a href={waLink(WA_CATALOG_MSG)} target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="mr-2 h-5 w-5" /> Consultar disponibilidad y precios
               </a>
             </Button>
