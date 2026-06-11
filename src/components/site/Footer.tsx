@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Facebook, Twitter } from "lucide-react";
+import { Instagram, Facebook, Twitter, MessageCircle } from "lucide-react";
+import { waLink, igLink, WHATSAPP_NUMBER } from "@/lib/contact";
 
 export function Footer() {
   return (
