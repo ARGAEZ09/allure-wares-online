@@ -8,7 +8,7 @@ export const WHATSAPP_NUMBER = "573186815200";
 
 // Usuario de Instagram (sin @). Cuando lo tengas, reemplaza aquí.
 // Si lo dejas vacío, los botones de Instagram usarán el enlace genérico.
-export const INSTAGRAM_USER = "";
+export const INSTAGRAM_USER: string = "";
 
 // Enlace de pago externo (Wompi, Mercado Pago, Bold, PayPal, etc.).
 // Déjalo vacío hasta tenerlo: mientras tanto el botón "Pagar" redirige a WhatsApp.
