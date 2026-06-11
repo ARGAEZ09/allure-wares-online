@@ -224,7 +224,7 @@ function Index() {
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button asChild size="lg" className="bg-[#25D366] text-white hover:bg-[#1ebe57]">
-                <a href={waLink(WA_HERO_MSG)} target="_blank" rel="noopener noreferrer">
+                <a href={waLink(WA_CONTACT_MSG)} target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="mr-2 h-5 w-5" /> Escribir por WhatsApp
                 </a>
               </Button>
