@@ -6,7 +6,7 @@ import { Footer } from "@/components/site/Footer";
 import { ProductCard } from "@/components/site/ProductCard";
 import { categories, products } from "@/lib/products";
 import { Button } from "@/components/ui/button";
-import { waLink, igLink, igHandle, INSTAGRAM_USER } from "@/lib/contact";
+import { waLink, igLink, igHandle } from "@/lib/contact";
 
 const WA_HERO_MSG = "¡Hola! Vi su página y quisiera más información sobre sus productos 🙌";
 const WA_CATALOG_MSG = "¡Hola! Me gustaría ver el catálogo completo de productos.";
