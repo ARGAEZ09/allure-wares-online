@@ -6,13 +6,11 @@ import { Footer } from "@/components/site/Footer";
 import { ProductCard } from "@/components/site/ProductCard";
 import { categories, products } from "@/lib/products";
 import { Button } from "@/components/ui/button";
+import { waLink, igLink, igHandle, INSTAGRAM_USER } from "@/lib/contact";
 
-// 👉 Reemplaza estos datos con los reales del negocio
-const WHATSAPP_NUMBER = "573001112233"; // formato internacional sin "+"
-const INSTAGRAM_USER = "lumen.store";
-const WA_MSG = encodeURIComponent("¡Hola! Vi su página y quisiera más información sobre sus productos 🙌");
-const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${WA_MSG}`;
-const igLink = `https://instagram.com/${INSTAGRAM_USER}`;
+const WA_HERO_MSG = "¡Hola! Vi su página y quisiera más información sobre sus productos 🙌";
+const WA_CATALOG_MSG = "¡Hola! Me gustaría ver el catálogo completo de productos.";
+const WA_CONTACT_MSG = "¡Hola! Quiero más información, por favor.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
