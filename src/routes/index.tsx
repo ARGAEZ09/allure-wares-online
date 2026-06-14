@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { waLink, igLink, igHandle, STORE_NAME, STORE_SLOGAN, STORE_DESCRIPTION } from "@/lib/contact";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { canonicalLink, seoMeta } from "@/lib/seo";
 
 const WA_HERO_MSG = "¡Hola! Vi su página y quisiera más información sobre sus productos 🙌";
 const WA_CATALOG_MSG = "¡Hola! Me gustaría ver el catálogo completo de productos.";
@@ -16,12 +17,12 @@ const WA_CONTACT_MSG = "¡Hola! Quiero más información, por favor.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      { title: `${STORE_NAME} — ${STORE_SLOGAN}` },
-      { name: "description", content: STORE_DESCRIPTION },
-      { property: "og:title", content: `${STORE_NAME} — Estilo, calidad y confianza` },
-      { property: "og:description", content: STORE_DESCRIPTION },
-    ],
+    meta: seoMeta({
+      title: STORE_SLOGAN,
+      description: STORE_DESCRIPTION,
+      path: "/",
+    }),
+    links: [canonicalLink("/")],
   }),
   component: Index,
 });

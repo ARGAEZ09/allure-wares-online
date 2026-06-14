@@ -8,12 +8,17 @@ import { Button } from "@/components/ui/button";
 import { checkoutLink, waLink, PAYMENT_LINK, STORE_NAME } from "@/lib/contact";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { seoMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/carrito")({
   head: () => ({
     meta: [
-      { title: `Carrito — ${STORE_NAME}` },
-      { name: "description", content: `Revisa los productos en tu carrito y finaliza tu compra en ${STORE_NAME}.` },
+      ...seoMeta({
+        title: "Carrito",
+        description: `Revisa los productos en tu carrito y finaliza tu compra en ${STORE_NAME}.`,
+        path: "/carrito",
+        robots: "noindex, nofollow",
+      }),
     ],
   }),
   component: CartPage,

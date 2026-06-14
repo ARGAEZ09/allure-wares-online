@@ -10,6 +10,7 @@ import { useCart } from "@/lib/cart";
 import { toast } from "sonner";
 import { checkoutLink, waLink, PAYMENT_LINK, STORE_NAME } from "@/lib/contact";
 import { cn } from "@/lib/utils";
+import { canonicalLink, seoMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/producto/$id")({
   loader: ({ params }) => {
@@ -19,14 +20,16 @@ export const Route = createFileRoute("/producto/$id")({
   },
   head: ({ loaderData }) => ({
     meta: loaderData
-      ? [
-          { title: `${loaderData.product.name} — ${STORE_NAME}` },
-          { name: "description", content: loaderData.product.description },
-          { property: "og:title", content: `${loaderData.product.name} — ${STORE_NAME}` },
-          { property: "og:description", content: loaderData.product.description },
-          { property: "og:image", content: loaderData.product.image },
-        ]
+      ? seoMeta({
+          title: loaderData.product.name,
+          description: loaderData.product.description,
+          path: `/producto/${loaderData.product.id}`,
+          image: loaderData.product.image,
+          type: "product",
+          keywords: [loaderData.product.name, loaderData.product.category, STORE_NAME, "comprar online", "Colombia"],
+        })
       : [],
+    links: loaderData ? [canonicalLink(`/producto/${loaderData.product.id}`)] : [],
   }),
   notFoundComponent: () => (
     <div className="min-h-screen bg-background">

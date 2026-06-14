@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CartProvider } from "@/lib/cart";
 import { Toaster } from "@/components/ui/sonner";
+import { seoMeta } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -79,13 +80,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lumen — Tienda premium de zapatos, ropa, lociones y accesorios" },
-      { name: "description", content: "Selección curada de productos premium: zapatos, ropa, lociones, audífonos y accesorios. Envío rápido y compra segura." },
       { name: "author", content: "Lumen" },
-      { property: "og:title", content: "Lumen — Tienda premium" },
-      { property: "og:description", content: "Selección curada de productos premium para quienes valoran el detalle." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      ...seoMeta(),
     ],
     links: [
       { rel: "stylesheet", href: appCss },

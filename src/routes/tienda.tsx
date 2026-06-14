@@ -5,6 +5,7 @@ import { Footer } from "@/components/site/Footer";
 import { ProductCard } from "@/components/site/ProductCard";
 import { categories, products, type Category } from "@/lib/products";
 import { cn } from "@/lib/utils";
+import { canonicalLink, seoMeta } from "@/lib/seo";
 
 const searchSchema = z.object({
   cat: z.enum(["zapatos", "ropa", "lociones", "audifonos", "accesorios"]).optional(),
@@ -13,12 +14,12 @@ const searchSchema = z.object({
 export const Route = createFileRoute("/tienda")({
   validateSearch: (s) => searchSchema.parse(s),
   head: () => ({
-    meta: [
-      { title: "Tienda — Lumen" },
-      { name: "description", content: "Explora todos los productos de Lumen: zapatos, ropa, lociones, audífonos y accesorios." },
-      { property: "og:title", content: "Tienda — Lumen" },
-      { property: "og:description", content: "Explora todos los productos premium de Lumen." },
-    ],
+    meta: seoMeta({
+      title: "Tienda online de zapatos, ropa, lociones y accesorios",
+      description: "Explora todos los productos de Lumen: zapatos, ropa, lociones, audífonos y accesorios con atención personalizada por WhatsApp.",
+      path: "/tienda",
+    }),
+    links: [canonicalLink("/tienda")],
   }),
   component: Tienda,
 });

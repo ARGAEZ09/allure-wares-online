@@ -6,6 +6,9 @@ import { toast } from "sonner";
 
 export function ProductCard({ product }: { product: Product }) {
   const { add } = useCart();
+  const isOutOfStock = product.stock <= 0;
+  const isLowStock = product.stock > 0 && product.stock <= 3;
+
   return (
     <div className="group relative flex flex-col">
       <Link
@@ -24,14 +27,21 @@ export function ProductCard({ product }: { product: Product }) {
             {product.tag}
           </span>
         )}
+        {(isOutOfStock || isLowStock) && (
+          <span className="absolute bottom-3 left-3 rounded-full bg-background/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-foreground backdrop-blur">
+            {isOutOfStock ? "Agotado" : `Ultimas ${product.stock}`}
+          </span>
+        )}
         <button
           onClick={(e) => {
             e.preventDefault();
+            if (isOutOfStock) return;
             add(product.id);
             toast.success("Añadido al carrito", { description: product.name });
           }}
-          className="absolute bottom-3 right-3 inline-flex h-10 w-10 translate-y-2 items-center justify-center rounded-full bg-foreground text-background opacity-0 shadow-elegant transition-all duration-300 hover:bg-gold-gradient hover:text-primary-foreground group-hover:translate-y-0 group-hover:opacity-100"
-          aria-label="Añadir al carrito"
+          disabled={isOutOfStock}
+          className="absolute bottom-3 right-3 inline-flex h-10 w-10 translate-y-2 items-center justify-center rounded-full bg-foreground text-background opacity-0 shadow-elegant transition-all duration-300 hover:bg-gold-gradient hover:text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50 group-hover:translate-y-0 group-hover:opacity-100"
+          aria-label={isOutOfStock ? "Producto agotado" : "Añadir al carrito"}
         >
           <ShoppingBag className="h-4 w-4" />
         </button>
