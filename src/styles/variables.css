@@ -1,0 +1,9 @@
+:root {
+  --color-foreground: 20 20 20; /* use as rgb values with tailwind rgb() utilities */
+  --color-background: 255 255 255;
+  --color-muted: 107 114 128;
+  --color-gold: 245 158 11;
+  --radius-lg: 1rem;
+}
+
+/***** Example usage in CSS: color: rgb(var(--color-foreground)); *****/
